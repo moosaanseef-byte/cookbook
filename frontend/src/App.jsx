@@ -10,7 +10,7 @@ const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const AddRecipe = lazy(() => import("./pages/AddRecipe"));
-const EditRecipe =  lazy(() => import("./pages/EditRecipe"));
+const EditRecipe = lazy(() => import("./pages/editRecipe"));
 const MyRecipes = lazy(() => import("./pages/MyRecipes"));
 const Favorites = lazy(() => import("./pages/Favorite"));
 
