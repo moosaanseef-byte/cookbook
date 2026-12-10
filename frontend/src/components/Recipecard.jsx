@@ -13,6 +13,9 @@ export function getRecipeImage(recipe) {
   if (title.includes("biriyani") || title.includes("biryani")) {
     return "/chicken-biryani.jpg";
   }
+  if (title.includes("brownie")) {
+    return "/chocolate-brownie.jpg";
+  }
   return recipe.imageUrl || null;
 }
 

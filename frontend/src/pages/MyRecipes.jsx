@@ -82,39 +82,45 @@ function MyRecipes() {
           </button>
         </div>
       ) : (
-        recipes.map((recipe) => (
-          <div key={recipe._id}>
-            <h2>{recipe.title}</h2>
+        <div className="recipe-list">
+          {recipes.map((recipe) => (
+            <article className="recipe-card" key={recipe._id}>
+              <div className="recipe-card-content">
+                <h2>{recipe.title}</h2>
 
-            <p>{recipe.category}</p>
-            <p>{recipe.cookingTime} minutes</p>
+                <p>{recipe.category}</p>
+                <p>{recipe.cookingTime} minutes</p>
 
-            <button
-              className="btn-view"
-              onClick={() =>
-                navigate(`/recipes/${recipe._id}`)
-              }
-            >
-              View Details
-            </button>
+                <div className="recipe-card-actions">
+                  <button
+                    className="btn-view"
+                    onClick={() =>
+                      navigate(`/recipes/${recipe._id}`)
+                    }
+                  >
+                    View Details
+                  </button>
 
-            <button
-              className="btn-edit"
-              onClick={() =>
-                navigate(`/edit-recipe/${recipe._id}`)
-              }
-            >
-              Edit
-            </button>
+                  <button
+                    className="btn-edit"
+                    onClick={() =>
+                      navigate(`/edit-recipe/${recipe._id}`)
+                    }
+                  >
+                    Edit
+                  </button>
 
-            <button
-              className="btn-delete"
-              onClick={() => handleDelete(recipe._id)}
-            >
-              Delete
-            </button>
-          </div>
-        ))
+                  <button
+                    className="btn-delete"
+                    onClick={() => handleDelete(recipe._id)}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       )}
     </div>
   );
