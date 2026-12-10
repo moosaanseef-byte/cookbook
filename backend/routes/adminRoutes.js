@@ -3,6 +3,9 @@ const mongoose = require("mongoose");
 
 const User = require("../models/User");
 const Recipe = require("../models/Recipe");
+const Review = require("../models/Review");
+const WebsiteFeedback = require("../models/WebsiteFeedback");
+const dessertRecipes = require("../services/seedDessertRecipes");
 
 const authMiddleware = require("../middleware/authMiddleware");
 const adminMiddleware = require("../middleware/adminMiddleware");
@@ -11,6 +14,44 @@ const router = express.Router();
 
 // Every admin route requires authentication and admin role
 router.use(authMiddleware, adminMiddleware);
+
+// SEED SAMPLE DESSERT RECIPES
+router.post("/seed-desserts", async (req, res) => {
+  try {
+    const added = [];
+    const skipped = [];
+
+    for (const recipeData of dessertRecipes) {
+      const existing = await Recipe.exists({
+        title: recipeData.title,
+        category: recipeData.category
+      });
+
+      if (existing) {
+        skipped.push(recipeData.title);
+        continue;
+      }
+
+      const recipe = await Recipe.create({
+        ...recipeData,
+        createdBy: req.user.id
+      });
+      added.push(recipe.title);
+    }
+
+    res.status(201).json({
+      message: added.length
+        ? `Added ${added.length} sample dessert recipes.`
+        : "All sample dessert recipes are already in the recipe list.",
+      added: added.length,
+      skipped
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Unable to add sample dessert recipes"
+    });
+  }
+});
 
 
 // GET ALL USERS
@@ -73,6 +114,12 @@ router.delete("/users/:id", async (req, res) => {
     await Recipe.deleteMany({
       createdBy: user._id
     });
+    await Review.deleteMany({
+      $or: [
+        { user: user._id },
+        { recipe: { $in: recipeIds } }
+      ]
+    });
 
     // Remove those recipes from other users' favorites
     if (recipeIds.length > 0) {
@@ -115,6 +162,21 @@ router.get("/recipes", async (req, res) => {
   }
 });
 
+// GET WEBSITE FEEDBACK
+router.get("/feedback", async (req, res) => {
+  try {
+    const feedback = await WebsiteFeedback.find()
+      .sort({ createdAt: -1 })
+      .limit(100);
+
+    res.status(200).json(feedback);
+  } catch (error) {
+    res.status(500).json({
+      message: "Unable to fetch website feedback"
+    });
+  }
+});
+
 
 // DELETE ANY RECIPE
 router.delete("/recipes/:id", async (req, res) => {
@@ -136,6 +198,7 @@ router.delete("/recipes/:id", async (req, res) => {
     }
 
     await Recipe.findByIdAndDelete(id);
+    await Review.deleteMany({ recipe: recipe._id });
 
     // Remove the recipe from all users' favorites
     await User.updateMany(

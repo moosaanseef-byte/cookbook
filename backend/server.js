@@ -8,6 +8,7 @@ const authMiddleware = require("./middleware/authMiddleware");
 
 const recipeRoutes = require("./routes/recipeRoutes");
 const adminRoutes = require("./routes/adminRoutes");
+const feedbackRoutes = require("./routes/feedbackRoutes");
 
 const app = express();
 
@@ -24,6 +25,7 @@ mongoose.connect(process.env.MONGODB_URI)
 app.use("/api/auth", authRoutes);
 app.use("/api/recipe", recipeRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/feedback", feedbackRoutes);
 app.get("/", (req, res) => {
   res.send("CookBook API Running");
 });

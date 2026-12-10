@@ -10,6 +10,16 @@ export const getAdminRecipes = async () => {
   return response.data;
 };
 
+export const getAdminFeedback = async () => {
+  const response = await api.get("/admin/feedback");
+  return response.data;
+};
+
+export const seedDessertRecipes = async () => {
+  const response = await api.post("/admin/seed-desserts");
+  return response.data;
+};
+
 export const deleteAdminUser = async (id) => {
   const response = await api.delete(`/admin/users/${id}`);
   return response.data;

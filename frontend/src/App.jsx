@@ -3,6 +3,7 @@ import { lazy, Suspense } from "react";
 
 import NavBar from "./components/Navbar";
 const Home = lazy(() =>  import("./pages/Home"));
+const Feedback = lazy(() => import("./pages/Feedback"));
 const Recipes = lazy(() => import("./pages/Recipes"));
 const RecipeDetails = lazy(() => import("./pages/RecipeDetails"));
 const Login = lazy(() => import("./pages/Login"));
@@ -26,6 +27,7 @@ function App(){
       <Suspense fallback={<h2>Loading pages...</h2>}>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/feedback" element={<Feedback />} />
         <Route path="/recipes" element={<Recipes />} />
         <Route path="/recipes/:id" element={<RecipeDetails/>}/>
 

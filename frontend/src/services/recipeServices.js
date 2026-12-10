@@ -42,6 +42,11 @@ export const getRecipeById = async (id) => {
     return response.data;
 };
 
+export const createRecipeReview = async (id, reviewData) => {
+    const response = await api.post(`/recipe/${id}/reviews`, reviewData);
+    return response.data;
+};
+
 // Create recipe
 export const createRecipe = async (recipeData) => {
     const response = await api.post("/recipe", recipeData);

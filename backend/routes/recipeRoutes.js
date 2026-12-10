@@ -1,6 +1,8 @@
 const express = require("express");
+const mongoose = require("mongoose");
 
 const Recipe = require("../models/Recipe");
+const Review = require("../models/Review");
 const User = require("../models/User");
 const authMiddleware = require("../middleware/authMiddleware");
 
@@ -122,6 +124,77 @@ router.delete("/favorites/:id", authMiddleware, async (req, res) => {
   }
 });
 
+// ADD OR UPDATE A REVIEW FOR A RECIPE
+router.post("/:id/reviews", authMiddleware, async (req, res) => {
+  const { rating, comment } = req.body;
+
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    return res.status(400).json({
+      message: "Invalid recipe ID"
+    });
+  }
+
+  if (
+    !Number.isInteger(rating) ||
+    rating < 1 ||
+    rating > 5 ||
+    typeof comment !== "string" ||
+    comment.trim().length < 3 ||
+    comment.trim().length > 1500
+  ) {
+    return res.status(400).json({
+      message: "Choose a 1–5 star rating and enter a review between 3 and 1500 characters."
+    });
+  }
+
+  try {
+    const recipeExists = await Recipe.exists({ _id: req.params.id });
+
+    if (!recipeExists) {
+      return res.status(404).json({
+        message: "Recipe not found"
+      });
+    }
+
+    await Review.findOneAndUpdate(
+      { recipe: req.params.id, user: req.user.id },
+      {
+        $set: {
+          rating,
+          comment: comment.trim()
+        }
+      },
+      {
+        new: true,
+        upsert: true,
+        runValidators: true,
+        setDefaultsOnInsert: true
+      }
+    );
+
+    const reviews = await Review.find({ recipe: req.params.id })
+      .populate("user", "name")
+      .sort({ createdAt: -1 });
+    const averageRating = reviews.reduce((total, review) => total + review.rating, 0) / reviews.length;
+
+    res.status(200).json({
+      message: "Your review has been saved.",
+      reviews,
+      averageRating,
+      reviewCount: reviews.length
+    });
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "A review for this recipe is already being saved. Please try again."
+      });
+    }
+    res.status(500).json({
+      message: "Unable to save review"
+    });
+  }
+});
+
 // GET SINGLE RECIPE
 router.get("/:id", async (req, res) => {
   try {
@@ -134,7 +207,19 @@ router.get("/:id", async (req, res) => {
       });
     }
 
-    res.json(recipe);
+    const reviews = await Review.find({ recipe: recipe._id })
+      .populate("user", "name")
+      .sort({ createdAt: -1 });
+    const averageRating = reviews.length
+      ? reviews.reduce((total, review) => total + review.rating, 0) / reviews.length
+      : 0;
+
+    res.json({
+      ...recipe.toObject(),
+      reviews,
+      averageRating,
+      reviewCount: reviews.length
+    });
 
   } catch (error) {
     res.status(400).json({
@@ -232,6 +317,7 @@ router.delete("/:id", authMiddleware, async (req, res) => {
     }
 
     await recipe.deleteOne();
+    await Review.deleteMany({ recipe: recipe._id });
 
     res.json({
       message: "Recipe deleted successfully"

@@ -3,15 +3,27 @@ import { useEffect, useState } from "react";
 import {
   getAdminUsers,
   getAdminRecipes,
+  getAdminFeedback,
+  seedDessertRecipes,
   deleteAdminUser,
   deleteAdminRecipe
 } from "../services/adminService";
 
+function requestAdminData() {
+  return Promise.all([
+    getAdminUsers(),
+    getAdminRecipes(),
+    getAdminFeedback()
+  ]);
+}
+
 function AdminDashboard() {
   const [users, setUsers] = useState([]);
   const [recipes, setRecipes] = useState([]);
+  const [feedback, setFeedback] = useState([]);
 
   const [loading, setLoading] = useState(true);
+  const [seedingDesserts, setSeedingDesserts] = useState(false);
   const [error, setError] = useState("");
 
   async function fetchAdminData() {
@@ -19,13 +31,11 @@ function AdminDashboard() {
       setLoading(true);
       setError("");
 
-      const [usersData, recipesData] = await Promise.all([
-        getAdminUsers(),
-        getAdminRecipes()
-      ]);
+      const [usersData, recipesData, feedbackData] = await requestAdminData();
 
       setUsers(usersData);
       setRecipes(recipesData);
+      setFeedback(feedbackData);
     } catch (error) {
       setError(
         error.response?.data?.message ||
@@ -37,8 +47,47 @@ function AdminDashboard() {
   }
 
   useEffect(() => {
-    fetchAdminData();
+    let active = true;
+
+    requestAdminData()
+      .then(([usersData, recipesData, feedbackData]) => {
+        if (!active) return;
+        setUsers(usersData);
+        setRecipes(recipesData);
+        setFeedback(feedbackData);
+      })
+      .catch(requestError => {
+        if (!active) return;
+        setError(
+          requestError.response?.data?.message ||
+          "Unable to load admin data"
+        );
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
+
+  async function handleSeedDesserts() {
+    setSeedingDesserts(true);
+
+    try {
+      const result = await seedDessertRecipes();
+      await fetchAdminData();
+      alert(result.message);
+    } catch (requestError) {
+      alert(
+        requestError.response?.data?.message ||
+        "Unable to add sample dessert recipes"
+      );
+    } finally {
+      setSeedingDesserts(false);
+    }
+  }
 
   // Delete user
   async function handleDeleteUser(id) {
@@ -122,6 +171,14 @@ function AdminDashboard() {
       <p>
         Total Recipes: {recipes.length}
       </p>
+
+      <button
+        className="btn-publish"
+        onClick={handleSeedDesserts}
+        disabled={seedingDesserts}
+      >
+        {seedingDesserts ? "Adding recipes..." : "Add Dessert & Brownie Recipes"}
+      </button>
 
       {/* USERS SECTION */}
       <section>
@@ -207,6 +264,39 @@ function AdminDashboard() {
                         Delete Recipe
                       </button>
                     </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <section>
+        <h2>Website Feedback</h2>
+        {feedback.length === 0 ? (
+          <p>No feedback received yet.</p>
+        ) : (
+          <div className="admin-table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Type</th>
+                  <th>Feedback</th>
+                  <th>Submitted</th>
+                </tr>
+              </thead>
+              <tbody>
+                {feedback.map(item => (
+                  <tr key={item._id}>
+                    <td>
+                      {item.name}
+                      {item.email && <small className="feedback-email">{item.email}</small>}
+                    </td>
+                    <td>{item.category}</td>
+                    <td className="feedback-message">{item.message}</td>
+                    <td>{new Date(item.createdAt).toLocaleDateString()}</td>
                   </tr>
                 ))}
               </tbody>

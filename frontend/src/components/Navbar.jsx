@@ -33,6 +33,7 @@ function Navbar() {
       <div className={`nav-links${menuOpen ? " open" : ""}`}>
         <NavLink to="/" onClick={() => setMenuOpen(false)}>Home</NavLink>
         <NavLink to="/recipes" onClick={() => setMenuOpen(false)}>Recipes</NavLink>
+        <NavLink to="/feedback" onClick={() => setMenuOpen(false)}>Feedback</NavLink>
 
         {isAuthenticated && (
           <>
