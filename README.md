@@ -1,17 +1,15 @@
-**Cookbook – Recipe Sharing Platform**
+🍳 Cookbook – Recipe Sharing Platform
 
 A full-stack recipe-sharing web application that allows users to discover, create, manage, and share delicious recipes. Cookbook provides an interactive platform where users can explore different dishes, save their favorite recipes, share feedback, and manage their own recipes.
 
 Built using the MERN Stack (MongoDB, Express.js, React.js, and Node.js) with a focus on user-friendly design, secure authentication, and recipe management.
 
-## Live Demo
+🌐 Live Demo
 
-[CookBook – Live Website](https://cookbook-silk-sigma.vercel.app)
+CookBook – Live Website
 
-
-**Features**
-
-**User Features**
+🚀 Features
+👤 User Features
 User registration and login.
 Browse and explore available recipes.
 View detailed recipe information.
@@ -22,27 +20,27 @@ View saved favorite recipes.
 Manage personal dashboard.
 Submit reviews and ratings.
 Share website feedback.
- **Admin Features**
+🛠️ Admin Features
 Dedicated admin dashboard.
 Manage and monitor users.
 Manage recipes.
 Access website feedback.
 Admin-only protected routes.
 Monitor platform activities.
-**  Recipe Management**
+🍽️ Recipe Management
 Create and publish recipes.
 Update existing recipes.
 View recipe details.
 Explore different food categories.
 Browse a collection of dessert recipes.
 Seed initial dessert recipes using a backend service.
-** Authentication & Authorization**
+🔐 Authentication & Authorization
 User authentication.
 Protected routes for authenticated users.
 Role-based access control.
 Separate admin route protection.
 Authentication state management using React Context API.
- **Tech Stack**
+🧑‍💻 Tech Stack
 Frontend
 React.js
 JavaScript (JSX)
@@ -61,14 +59,14 @@ Development Tools
 Git & GitHub
 npm
 Vite
-** Responsive Design**
+📱 Responsive Design
 User-friendly interface.
 Responsive navigation bar.
 Mobile-friendly recipe browsing.
 Organized recipe cards.
 Responsive dashboards and pages.
 Optimized layouts for different screen sizes.
-** Project Structure**
+📂 Project Structure
 text
 cookbook/
 │
@@ -97,8 +95,10 @@ cookbook/
 │
 └── frontend/
     ├── public/
+    │
     ├── src/
     │   ├── assets/
+    │   │
     │   ├── components/
     │   │   ├── Navbar.jsx
     │   │   └── Recipecard.jsx
@@ -146,7 +146,10 @@ cookbook/
     ├── vite.config.js
     └── index.html
 
-** Installation & Setup**
+⚙️ Installation & Setup
+
+Follow these steps to run the project locally.
+
 1. Clone the Repository
 bash
 git clone <your-repository-link>
@@ -160,10 +163,10 @@ bash
 cd backend
 npm install
 
+3. Environment Variables
 
-Create a .env file inside the backend folder and configure the following variables:
+Create a .env file inside the backend folder and add the following variables:
 
-** Environment Variables**
 env
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/cookbook
@@ -175,13 +178,11 @@ Note:
 Replace the MongoDB URI with your database connection string if necessary.
 Use a strong and secure JWT secret.
 Never upload your .env file to GitHub.
-
-Start the backend server:
-
+4. Start the Backend Server
 bash
 npm start
 
-3. Frontend Setup
+5. Frontend Setup
 
 Open another terminal and navigate to the frontend directory:
 
@@ -189,16 +190,16 @@ bash
 cd frontend
 npm install
 
-
-Start the frontend development server:
-
+6. Start the Frontend
 bash
 npm run dev
 
 
-The application will run on the local development URL provided by Vite (usually http://localhost:5173).
-**
- Future Improvements**
+The application will run on the local development URL provided by Vite.
+
+Usually: http://localhost:5173
+
+🌟 Future Improvements
 Advanced recipe search and filtering.
 Recipe categories and sorting.
 Pagination for recipe listings.
@@ -207,13 +208,14 @@ Enhanced recipe recommendations.
 Social sharing functionality.
 Improved user profile management.
 Additional admin analytics.
-** Author**
+👨‍💻 Author
 
 Moosa Anse
 
- **Conclusion**
+📌 Conclusion
 
 Cookbook is a full-stack recipe-sharing platform designed to make discovering, creating, and managing recipes simple and enjoyable. It provides users with a convenient way to explore food ideas, share their own recipes, save favorites, and interact with the cooking community.
 
 This project demonstrates practical implementation of full-stack web development concepts, including REST APIs, database management, authentication, authorization, and responsive frontend development.
 
+⭐ If you like this project, don't forget to give it a star!
