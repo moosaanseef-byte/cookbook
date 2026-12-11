@@ -30,10 +30,6 @@ app.use(cors({
 
 app.use(express.json());
 
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log("MongoDB Connected"))
-  .catch((error) => console.log(error));
-
 app.use("/api/auth", authRoutes);
 app.use("/api/recipe", recipeRoutes);
 app.use("/api/admin", adminRoutes);
@@ -49,8 +45,21 @@ app.get("/api/auth/me", authMiddleware, (req, res) => {
   });
 });
 
-const PORT = process.env.PORT || 5000;
+async function startServer() {
+  if (!process.env.MONGODB_URI) {
+    throw new Error("MONGODB_URI environment variable is required");
+  }
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  await mongoose.connect(process.env.MONGODB_URI);
+  console.log("MongoDB Connected");
+
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+startServer().catch((error) => {
+  console.error("Failed to start server:", error);
+  process.exit(1);
 });

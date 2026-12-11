@@ -18,6 +18,7 @@ router.get("/", async (req, res) => {
     res.json(recipes);
 
   } catch (error) {
+    console.error("Failed to fetch recipes:", error);
     res.status(500).json({
       message: "Failed to fetch recipes"
     });
