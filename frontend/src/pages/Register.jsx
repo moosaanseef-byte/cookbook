@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { registerUser } from "../services/authServices";
 
 function Register() {
     const navigate = useNavigate();
@@ -24,22 +25,14 @@ function Register() {
         setLoading(true);
 
         try {
-            const response = await fetch("http://localhost:3000/api/auth/register", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(formData)
-            });
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Registration failed");
-            }
-
+            await registerUser(formData);
             navigate("/login");
         } catch (requestError) {
-            setError(requestError.message);
+            setError(
+                requestError.response?.data?.message ||
+                requestError.message ||
+                "Registration failed"
+            );
         } finally {
             setLoading(false);
         }
