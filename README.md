@@ -1,74 +1,199 @@
-🍳 Cookbook – Recipe Sharing Platform
+# 🍽️ CookBook
 
-A full-stack recipe-sharing web application that allows users to discover, create, manage, and share delicious recipes. Cookbook provides an interactive platform where users can explore different dishes, save their favorite recipes, share feedback, and manage their own recipes.
+A full-stack recipe-sharing and management web application that allows users to discover, explore, create, and manage delicious recipes. CookBook provides a platform for food lovers to share their cooking ideas, save favourite recipes, rate dishes, and explore different cuisines with detailed ingredients and cooking instructions.
 
-Built using the MERN Stack (MongoDB, Express.js, React.js, and Node.js) with a focus on user-friendly design, secure authentication, and recipe management.
+Built using the MERN stack, CookBook focuses on a user-friendly experience, responsive design, secure authentication, and interactive recipe management.
 
-🌐 Live Demo
+##  Live Demo
 
-CookBook – Live Website
+Explore the live application:
 
-🚀 Features
-👤 User Features
-User registration and login.
-Browse and explore available recipes.
-View detailed recipe information.
-Add new recipes.
-Edit and manage personal recipes.
-Add recipes to favorites.
-View saved favorite recipes.
-Manage personal dashboard.
-Submit reviews and ratings.
-Share website feedback.
-🛠️ Admin Features
-Dedicated admin dashboard.
-Manage and monitor users.
-Manage recipes.
-Access website feedback.
-Admin-only protected routes.
-Monitor platform activities.
-🍽️ Recipe Management
-Create and publish recipes.
-Update existing recipes.
-View recipe details.
-Explore different food categories.
-Browse a collection of dessert recipes.
-Seed initial dessert recipes using a backend service.
-🔐 Authentication & Authorization
-User authentication.
-Protected routes for authenticated users.
-Role-based access control.
-Separate admin route protection.
-Authentication state management using React Context API.
-🧑‍💻 Tech Stack
-Frontend
-React.js
-JavaScript (JSX)
-Vite
-CSS
-React Context API
-React Router
-ESLint
-Backend
-Node.js
-Express.js
-MongoDB
-Mongoose
-JWT Authentication
-Development Tools
-Git & GitHub
-npm
-Vite
-📱 Responsive Design
-User-friendly interface.
-Responsive navigation bar.
-Mobile-friendly recipe browsing.
-Organized recipe cards.
-Responsive dashboards and pages.
-Optimized layouts for different screen sizes.
-📂 Project Structure
-text
-cookbook/
+**CookBook:** https://cookbook-silk-sigma.vercel.app/
+
+- Frontend: Vercel
+- Backend: Render
+- Database: MongoDB Atlas
+
+##  Features
+
+###  User
+- User registration and login.
+- Browse and explore available recipes.
+- View detailed recipe information.
+- Add and publish new recipes.
+- Edit and manage personal recipes.
+- Save recipes to favourites.
+- Write reviews and provide ratings.
+- Access a personalized user dashboard.
+- Submit website feedback.
+
+###  Admin
+- Dedicated admin dashboard.
+- Manage recipes and platform content.
+- Monitor website activities.
+- Manage administrative operations.
+- Review website feedback.
+
+###  Recipe Management
+- Create and publish recipes.
+- Upload recipe images.
+- View ingredients and cooking instructions.
+- Edit existing recipes.
+- Explore different food categories.
+- Seeded dessert recipes.
+
+###  Reviews & Feedback
+- Submit recipe reviews.
+- Rate recipes.
+- Share feedback about the website.
+- Improve the platform through user suggestions.
+
+##  Tech Stack
+
+### Frontend
+- React.js
+- Vite
+- JavaScript
+- CSS
+- Axios
+- React Router DOM
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Token (JWT)
+- Multer
+
+### Database
+- MongoDB Atlas
+
+### Deployment
+- Frontend: Vercel
+- Backend: Render
+- Database: MongoDB Atlas
+
+## 📱 Responsiveness
+- Fully responsive user interface.
+- Mobile-friendly layouts.
+- Responsive navigation.
+- Optimized recipe cards.
+- Adaptable dashboard layouts for different screen sizes.
+
+##  Authentication & Security
+- JWT-based authentication.
+- Secure user registration and login.
+- Password hashing.
+- Protected routes.
+- Role-based admin access.
+- Token-based API authorization.
+
+## 📦 Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Abzal-Shihan/CookBook.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd CookBook
+```
+
+### 3. Backend Setup
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside the backend folder:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+```
+
+Start the backend server:
+
+```bash
+npm start
+```
+
+### 4. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+Create a `.env` file inside the frontend folder:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+The application will run on your local Vite development server.
+
+##  Environment Variables
+
+### Backend (.env)
+
+| Variable | Description |
+|---|---|
+| PORT | Backend server port |
+| MONGO_URI | MongoDB connection string |
+| JWT_SECRET | Secret key for JWT authentication |
+
+### Frontend (.env)
+
+| Variable | Description |
+|---|---|
+| VITE_API_URL | Backend API base URL |
+
+**Important:** Never upload environment files containing credentials or secret keys to GitHub.
+
+##  Deployment
+
+CookBook is deployed using cloud hosting services.
+
+- **Vercel:** Hosts the React frontend.
+- **Render:** Hosts the Node.js and Express backend.
+- **MongoDB Atlas:** Stores application data.
+
+For production deployment, configure the following environment variables:
+
+Frontend (Vercel):
+
+```env
+VITE_API_URL=https://your-backend-url.onrender.com/api
+```
+
+Backend (Render):
+
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+```
+
+Configure CORS to allow requests from the deployed frontend.
+
+##  Project Structure
+
+```text
+CookBook/
 │
 ├── backend/
 │   ├── middleware/
@@ -95,127 +220,39 @@ cookbook/
 │
 └── frontend/
     ├── public/
-    │
     ├── src/
     │   ├── assets/
-    │   │
     │   ├── components/
-    │   │   ├── Navbar.jsx
-    │   │   └── Recipecard.jsx
-    │   │
     │   ├── context/
-    │   │   └── AuthContext.jsx
-    │   │
     │   ├── data/
-    │   │   └── recipes.js
-    │   │
     │   ├── Hooks/
-    │   │   └── useRecipe.jsx
-    │   │
     │   ├── pages/
-    │   │   ├── AddRecipe.jsx
-    │   │   ├── adminDashboard.jsx
-    │   │   ├── Dashboard.jsx
-    │   │   ├── editRecipe.jsx
-    │   │   ├── Favorite.jsx
-    │   │   ├── Feedback.jsx
-    │   │   ├── Home.jsx
-    │   │   ├── Login.jsx
-    │   │   ├── MyRecipes.jsx
-    │   │   ├── RecipeDetails.jsx
-    │   │   ├── Recipes.jsx
-    │   │   └── Register.jsx
-    │   │
     │   ├── routes/
-    │   │   ├── AdminRoute.jsx
-    │   │   └── protectedRoutes.jsx
-    │   │
     │   ├── services/
-    │   │   ├── adminService.js
-    │   │   ├── api.js
-    │   │   ├── authServices.js
-    │   │   ├── feedbackService.js
-    │   │   └── recipeServices.js
-    │   │
     │   ├── App.css
     │   ├── App.jsx
     │   ├── index.css
     │   └── main.jsx
     │
     ├── package.json
-    ├── vite.config.js
-    └── index.html
+    ├── vercel.json
+    └── vite.config.js
+```
 
-⚙️ Installation & Setup
+##  Future Improvements
+- Advanced recipe search and filtering.
+- Recipe categories and sorting.
+- Pagination for recipe listings.
+- Meal planning and personalized recommendations.
+- Social recipe sharing.
+- Enhanced user profiles.
+- Improved admin analytics.
+- Notification system.
 
-Follow these steps to run the project locally.
+##  Author
 
-1. Clone the Repository
-bash
-git clone <your-repository-link>
-cd cookbook
+**MOOSA ANSE**
 
-2. Backend Setup
+##  Conclusion
 
-Navigate to the backend directory:
-
-bash
-cd backend
-npm install
-
-3. Environment Variables
-
-Create a .env file inside the backend folder and add the following variables:
-
-env
-PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/cookbook
-JWT_SECRET=your_jwt_secret_here
-
-
-Note:
-
-Replace the MongoDB URI with your database connection string if necessary.
-Use a strong and secure JWT secret.
-Never upload your .env file to GitHub.
-4. Start the Backend Server
-bash
-npm start
-
-5. Frontend Setup
-
-Open another terminal and navigate to the frontend directory:
-
-bash
-cd frontend
-npm install
-
-6. Start the Frontend
-bash
-npm run dev
-
-
-The application will run on the local development URL provided by Vite.
-
-Usually: http://localhost:5173
-
-🌟 Future Improvements
-Advanced recipe search and filtering.
-Recipe categories and sorting.
-Pagination for recipe listings.
-Image upload functionality.
-Enhanced recipe recommendations.
-Social sharing functionality.
-Improved user profile management.
-Additional admin analytics.
-👨‍💻 Author
-
-Moosa Anse
-
-📌 Conclusion
-
-Cookbook is a full-stack recipe-sharing platform designed to make discovering, creating, and managing recipes simple and enjoyable. It provides users with a convenient way to explore food ideas, share their own recipes, save favorites, and interact with the cooking community.
-
-This project demonstrates practical implementation of full-stack web development concepts, including REST APIs, database management, authentication, authorization, and responsive frontend development.
-
-⭐ If you like this project, don't forget to give it a star!
+CookBook is a full-stack web application developed to make discovering, sharing, and managing recipes easier and more enjoyable. By combining modern web technologies with secure authentication, interactive features, and cloud deployment, CookBook provides a convenient digital platform for food enthusiasts and cooking lovers.
